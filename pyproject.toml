@@ -1,0 +1,51 @@
+[project]
+name = "easytier-rpc-py"
+version = "0.2.0"
+description = "EasyTier RPC 客户端 - 支持同步/异步接口"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "protobuf>=5.0.0",
+    "zstandard>=0.15.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-mock>=3.10.0",
+    "pytest-cov>=4.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/easytier_rpc"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.pyright]
+typeCheckingMode = "basic"
+extraPaths = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.coverage.run]
+source = ["src/easytier_rpc"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
