@@ -139,7 +139,7 @@ toml = [
 ]
 
 [[package]]
-name = "easytier-rpc-client"
+name = "easytier-rpc-py"
 version = "0.2.0"
 source = { editable = "." }
 dependencies = [

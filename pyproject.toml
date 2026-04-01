@@ -1,8 +1,9 @@
 [project]
 name = "easytier-rpc-py"
 version = "0.2.0"
-description = "EasyTier RPC 客户端 - 支持同步/异步接口"
+description = "EasyTier RPC 客户端"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.10"
 dependencies = [
     "protobuf>=5.0.0",

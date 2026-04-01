@@ -16,8 +16,6 @@ EasyTier P2P 网络的 RPC 客户端库，支持同步和异步接口。
 # 使用 uv
 uv sync
 
-# 或使用 pip
-pip install -e .
 ```
 
 ## 快速开始

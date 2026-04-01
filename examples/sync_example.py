@@ -31,7 +31,7 @@ def main():
         
         # 获取节点信息
         try:
-            node = client.get_node_info()
+            node = client.peer.get_node_info()
             print(f"\n节点信息:")
             print(f"  Peer ID: {node.peer_id}")
             print(f"  主机名: {node.hostname}")
@@ -40,10 +40,10 @@ def main():
         except Exception as e:
             print(f"获取节点信息失败: {e}")
             return
-        
+
         # 列出对等体
         try:
-            peers = client.list_peers()
+            peers = client.peer.list_peers()
             print(f"\n对等体列表 ({len(peers)} 个):")
             for peer in peers:
                 print(f"  Peer ID: {peer.peer_id}")
@@ -54,10 +54,10 @@ def main():
                     print(f"      RX/TX: {conn.rx_bytes}/{conn.tx_bytes} bytes")
         except Exception as e:
             print(f"获取对等体列表失败: {e}")
-        
+
         # 列出路由
         try:
-            routes = client.list_routes()
+            routes = client.peer.list_routes()
             print(f"\n路由表 ({len(routes)} 条):")
             for route in routes:
                 print(f"  {route.hostname} -> {route.ipv4_addr}")

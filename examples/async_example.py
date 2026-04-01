@@ -33,10 +33,10 @@ async def main():
         # 并发获取多个信息
         try:
             # 并发执行多个 RPC 调用
-            node_task = asyncio.create_task(client.get_node_info())
-            peers_task = asyncio.create_task(client.list_peers())
-            routes_task = asyncio.create_task(client.list_routes())
-            
+            node_task = asyncio.create_task(client.peer.get_node_info())
+            peers_task = asyncio.create_task(client.peer.list_peers())
+            routes_task = asyncio.create_task(client.peer.list_routes())
+
             # 等待所有任务完成
             node = await node_task
             peers = await peers_task
